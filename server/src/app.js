@@ -15,7 +15,7 @@ const app = express();
 
 /*
 |--------------------------------------------------------------------------
-| Security Middleware
+| Security
 |--------------------------------------------------------------------------
 */
 
@@ -23,35 +23,42 @@ app.use(helmet());
 
 /*
 |--------------------------------------------------------------------------
-| CORS — Dynamic whitelist (dev: open, prod: env-driven)
+| CORS
 |--------------------------------------------------------------------------
 */
 
-const allowedOrigins = process.env.ALLOWED_ORIGINS
-  ? process.env.ALLOWED_ORIGINS.split(",").map((o) => o.trim())
-  : [];
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://contact-form-mu-jet.vercel.app",
+];
 
 app.use(
   cors({
-    origin: (origin, callback) => {
-      // Allow requests with no origin (curl, Postman, server-to-server)
-      if (!origin) return callback(null, true);
+    origin(origin, callback) {
+      // Allow Postman, Render health checks and server-to-server requests
+      if (!origin) {
+        return callback(null, true);
+      }
 
-      // In development, allow all
-      if (process.env.NODE_ENV !== "production") return callback(null, true);
-
-      // In production, only allow whitelisted origins
       if (allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
 
-      callback(new Error(`CORS: Origin ${origin} is not allowed.`));
+      logger.error(`CORS: Origin ${origin} is not allowed.`);
+
+      return callback(new Error("Not allowed by CORS"));
     },
-    methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+
     credentials: true,
-  })
+
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
 );
+
+// Handle preflight requests
+app.options("*", cors());
 
 /*
 |--------------------------------------------------------------------------
@@ -64,7 +71,7 @@ app.use(
     stream: {
       write: (message) => logger.http(message.trim()),
     },
-  })
+  }),
 );
 
 /*
@@ -75,11 +82,15 @@ app.use(
 
 app.use(express.json());
 
-app.use(express.urlencoded({ extended: true }));
+app.use(
+  express.urlencoded({
+    extended: true,
+  }),
+);
 
 /*
 |--------------------------------------------------------------------------
-| Health Check
+| Health
 |--------------------------------------------------------------------------
 */
 
@@ -98,11 +109,12 @@ app.get("/api/health", (req, res) => {
 */
 
 app.use("/api/contact", contactRoutes);
+
 app.use("/api/auth", authRoutes);
 
 /*
 |--------------------------------------------------------------------------
-| 404 Handler
+| 404
 |--------------------------------------------------------------------------
 */
 
@@ -110,7 +122,7 @@ app.use(notFound);
 
 /*
 |--------------------------------------------------------------------------
-| Global Error Handler
+| Error Handler
 |--------------------------------------------------------------------------
 */
 
