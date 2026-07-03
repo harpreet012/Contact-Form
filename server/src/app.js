@@ -6,6 +6,7 @@ import morgan from "morgan";
 import logger from "./utils/logger.js";
 
 import contactRoutes from "./routes/contact.routes.js";
+import authRoutes from "./routes/auth.routes.js";
 
 import notFound from "./middlewares/notFound.middleware.js";
 import errorHandler from "./middlewares/error.middleware.js";
@@ -20,7 +21,37 @@ const app = express();
 
 app.use(helmet());
 
-app.use(cors());
+/*
+|--------------------------------------------------------------------------
+| CORS — Dynamic whitelist (dev: open, prod: env-driven)
+|--------------------------------------------------------------------------
+*/
+
+const allowedOrigins = process.env.ALLOWED_ORIGINS
+  ? process.env.ALLOWED_ORIGINS.split(",").map((o) => o.trim())
+  : [];
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Allow requests with no origin (curl, Postman, server-to-server)
+      if (!origin) return callback(null, true);
+
+      // In development, allow all
+      if (process.env.NODE_ENV !== "production") return callback(null, true);
+
+      // In production, only allow whitelisted origins
+      if (allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      callback(new Error(`CORS: Origin ${origin} is not allowed.`));
+    },
+    methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true,
+  })
+);
 
 /*
 |--------------------------------------------------------------------------
@@ -44,7 +75,7 @@ app.use(
 
 app.use(express.json());
 
-app.use(express.urlencoded({extended: true,}));
+app.use(express.urlencoded({ extended: true }));
 
 /*
 |--------------------------------------------------------------------------
@@ -56,6 +87,7 @@ app.get("/api/health", (req, res) => {
   res.status(200).json({
     success: true,
     message: "Server is running successfully.",
+    environment: process.env.NODE_ENV || "development",
   });
 });
 
@@ -66,6 +98,7 @@ app.get("/api/health", (req, res) => {
 */
 
 app.use("/api/contact", contactRoutes);
+app.use("/api/auth", authRoutes);
 
 /*
 |--------------------------------------------------------------------------

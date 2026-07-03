@@ -1,21 +1,25 @@
 # Dependencies
 node_modules/
 
-# Environment
+# Environment — never commit secrets
 .env
-.env.*
+.env.local
+.env.*.local
+
+# env.example files are safe to commit (no real secrets)
+!.env.example
 
 # Logs
 logs/
 *.log
 
-# Build
+# Build output
 dist/
 build/
 
-# VS Code
+# Editors
 .vscode/
 
 # OS
 .DS_Store
-Thumbs.db
+Thumbs.db
