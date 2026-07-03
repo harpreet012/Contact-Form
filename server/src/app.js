@@ -35,7 +35,7 @@ const allowedOrigins = [
 app.use(
   cors({
     origin(origin, callback) {
-      // Allow Postman, Render health checks and server-to-server requests
+      // Allow requests without Origin (Postman, Render health checks)
       if (!origin) {
         return callback(null, true);
       }
@@ -54,11 +54,8 @@ app.use(
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
 
     allowedHeaders: ["Content-Type", "Authorization"],
-  }),
+  })
 );
-
-// Handle preflight requests
-app.options("*", cors());
 
 /*
 |--------------------------------------------------------------------------
@@ -71,7 +68,7 @@ app.use(
     stream: {
       write: (message) => logger.http(message.trim()),
     },
-  }),
+  })
 );
 
 /*
@@ -85,12 +82,12 @@ app.use(express.json());
 app.use(
   express.urlencoded({
     extended: true,
-  }),
+  })
 );
 
 /*
 |--------------------------------------------------------------------------
-| Health
+| Health Check
 |--------------------------------------------------------------------------
 */
 
@@ -109,12 +106,11 @@ app.get("/api/health", (req, res) => {
 */
 
 app.use("/api/contact", contactRoutes);
-
 app.use("/api/auth", authRoutes);
 
 /*
 |--------------------------------------------------------------------------
-| 404
+| 404 Handler
 |--------------------------------------------------------------------------
 */
 
@@ -122,7 +118,7 @@ app.use(notFound);
 
 /*
 |--------------------------------------------------------------------------
-| Error Handler
+| Global Error Handler
 |--------------------------------------------------------------------------
 */
 
