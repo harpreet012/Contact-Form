@@ -1,126 +1,269 @@
-# Enclave Portal — Secure Contact Form + Admin Portal
+# 🚀 Secure Contact Portal
 
-A full-stack, production-ready contact form and admin portal built with the MERN stack (MongoDB, Express, React, Node.js) and deployed on Render (backend) + Cloudflare Pages (frontend).
+A **Production-Ready Secure Contact Portal** built with the **MERN Stack** that demonstrates modern full-stack development practices including **JWT Authentication, Zod Validation, Rate Limiting, Logging, Security Middleware, and MongoDB Integration**.
 
-## Features
+## 🌐 Live Demo
 
-### Contact Form (Public)
-- Submit contact messages with full validation (Zod)
-- Rate limiting (express-rate-limit) — max 5 submissions / minute per IP
-- Helmet security headers
-- Morgan + Winston request/error logging
+👉 https://contact-form-mu-jet.vercel.app/
 
-### Admin Portal (Protected)
-- JWT authentication (login / logout)
-- Dashboard statistics: Total, Today, Unread
-- Search by Name, Email, or Subject
-- Paginated contacts table (10 per page)
-- Mark as Read / Unread
-- Delete contact submissions
-- Default admin auto-seeded on first server startup
+## 📂 GitHub Repository
+
+👉 https://github.com/harpreet012/Contact-Form
 
 ---
 
-## Tech Stack
+# 📖 Overview
 
-| Layer | Technology |
-|---|---|
-| Frontend | React 19, Vite, Vanilla CSS |
-| Backend | Node.js, Express 5 |
-| Database | MongoDB Atlas (Mongoose) |
-| Auth | JWT (jsonwebtoken) + bcryptjs |
-| Validation | Zod |
-| Security | Helmet, CORS whitelist, Rate Limiting |
-| Logging | Winston, Morgan |
-| Deployment | Render (backend), Cloudflare Pages (frontend) |
+Secure Contact Portal is a full-stack web application that allows users to securely submit contact messages while providing an authenticated admin portal to manage incoming requests.
+
+The project focuses on production-ready backend architecture by implementing authentication, validation, logging, API security, and scalable coding practices.
 
 ---
 
-## Getting Started
+# ✨ Features
 
-### Prerequisites
-- Node.js 18+
-- MongoDB Atlas account
-
-### Backend Setup
-
-```bash
-cd server
-cp .env.example .env
-# Fill in your values in .env
-npm install
-npm run dev
-```
-
-### Frontend Setup
-
-```bash
-cd client
-cp .env.example .env
-# Fill in your values in .env
-npm install
-npm run dev
-```
+- 🔐 JWT Authentication & Authorization
+- ✅ Zod Schema Validation
+- 🛡 Helmet Security Middleware
+- 🚦 API Rate Limiting
+- 📝 Morgan Request Logging
+- 📄 Winston Error Logging
+- 📬 Secure Contact Form Submission
+- 👨‍💼 Admin Dashboard
+- 📊 Message Management
+- 💾 MongoDB Database
+- ⚡ RESTful APIs
+- 📱 Fully Responsive UI
+- ☁️ Production Ready Deployment
 
 ---
 
-## Environment Variables
+# 🛠 Tech Stack
 
-### Server (`server/.env`)
+## Frontend
 
-| Variable | Description |
-|---|---|
-| `PORT` | Port to run the Express server on (default: 8888) |
-| `MONGO_URI` | MongoDB Atlas connection string |
-| `NODE_ENV` | `development` or `production` |
-| `JWT_SECRET` | Long random secret string for JWT signing |
-| `ADMIN_EMAIL` | Default admin email (seeded on first run) |
-| `ADMIN_PASSWORD` | Default admin password (seeded on first run) |
-| `ALLOWED_ORIGINS` | Comma-separated allowed frontend origins (production only) |
+- React.js
+- React Router
+- Axios
+- CSS
 
-### Client (`client/.env`)
+## Backend
 
-| Variable | Description |
-|---|---|
-| `VITE_API_BASE_URL` | Full URL to the backend API (e.g. `https://your-api.onrender.com/api`) |
+- Node.js
+- Express.js
 
----
+## Database
 
-## API Endpoints
+- MongoDB
+- Mongoose
 
-| Method | Route | Auth | Description |
-|---|---|---|---|
-| `GET` | `/api/health` | Public | Server health check |
-| `POST` | `/api/contact` | Public | Submit contact form |
-| `POST` | `/api/auth/login` | Public | Admin login |
-| `GET` | `/api/contact/stats` | 🔒 JWT | Dashboard statistics |
-| `GET` | `/api/contact` | 🔒 JWT | List contacts (paginated + searchable) |
-| `PATCH` | `/api/contact/:id/read` | 🔒 JWT | Toggle read/unread |
-| `DELETE` | `/api/contact/:id` | 🔒 JWT | Delete contact |
+## Authentication
 
----
+- JWT (JSON Web Token)
+- bcrypt
+
+## Validation
+
+- Zod
+
+## Security
+
+- Helmet
+- Express Rate Limit
+- CORS
+
+## Logging
+
+- Morgan
+- Winston
 
 ## Deployment
 
-### Backend — Render
-
-1. Connect the repo to [Render](https://render.com)
-2. Set **Root Directory** to `server`
-3. **Build Command**: `npm install`
-4. **Start Command**: `npm start`
-5. Add all environment variables from `server/.env.example`
-6. Set `ALLOWED_ORIGINS` to your Cloudflare Pages URL
-
-### Frontend — Cloudflare Pages
-
-1. Connect the repo to [Cloudflare Pages](https://pages.cloudflare.com)
-2. Set **Root Directory** to `client`
-3. **Build Command**: `npm run build`
-4. **Build Output**: `dist`
-5. Add `VITE_API_BASE_URL` environment variable pointing to your Render backend
+- Vercel
+- Cloudflare
 
 ---
 
-## License
+# 📁 Project Structure
 
-ISC
+```
+Contact-Form
+│
+├── client/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── server/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── validators/
+│   ├── utils/
+│   └── server.js
+│
+├── README.md
+└── package.json
+```
+
+---
+
+# 🔐 Security Features
+
+- JWT Authentication
+- Password Hashing using bcrypt
+- Helmet Security Headers
+- Request Rate Limiting
+- Input Validation using Zod
+- Secure Error Handling
+- Environment Variables
+- Protected Admin Routes
+
+---
+
+# 📦 Installation
+
+## Clone Repository
+
+```bash
+git clone https://github.com/harpreet012/Contact-Form.git
+```
+
+Move into the project
+
+```bash
+cd Contact-Form
+```
+
+---
+
+## Install Dependencies
+
+Frontend
+
+```bash
+cd client
+npm install
+```
+
+Backend
+
+```bash
+cd ../server
+npm install
+```
+
+---
+
+# ⚙ Environment Variables
+
+Create a `.env` file inside the server directory.
+
+```env
+PORT=5000
+
+MONGODB_URI=your_mongodb_connection
+
+JWT_SECRET=your_secret_key
+
+CLIENT_URL=http://localhost:5173
+```
+
+---
+
+# ▶ Run Project
+
+Backend
+
+```bash
+npm run dev
+```
+
+Frontend
+
+```bash
+npm run dev
+```
+
+---
+
+# 📷 Screenshots
+
+## Landing Page
+
+> Add your landing page screenshot here.
+
+## Admin Login
+
+> Add admin login screenshot here.
+
+## Admin Dashboard
+
+> Add dashboard screenshot here.
+
+---
+
+# 🚀 Future Improvements
+
+- Email Notifications
+- Dark Mode
+- Contact Status Tracking
+- Search & Filters
+- Pagination
+- Analytics Dashboard
+- Role-Based Access Control
+- Docker Support
+
+---
+
+# 🎯 Learning Outcomes
+
+This project helped me gain practical experience with:
+
+- Building REST APIs
+- JWT Authentication
+- Zod Validation
+- Express Middleware
+- MongoDB & Mongoose
+- Secure Backend Development
+- Logging & Monitoring
+- Production Deployment
+- MERN Stack Architecture
+
+---
+
+# 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome.
+
+Feel free to fork the repository and submit a Pull Request.
+
+---
+
+# 👨‍💻 Author
+
+**Harpreet Jakhar**
+
+GitHub
+
+https://github.com/harpreet012
+
+---
+
+# 🙏 Acknowledgements
+
+A special thanks to my mentor for providing continuous guidance, valuable feedback, and support throughout the development of this project. Their mentorship played a significant role in helping me understand production-ready backend development and industry best practices.
+
+---
+
+## ⭐ If you like this project
+
+Please consider giving it a ⭐ on GitHub.
+
+It motivates me to build more open-source projects.
+
+---
+
+**Built with ❤️ using the MERN Stack**
